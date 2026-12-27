@@ -44,7 +44,11 @@ flowchart LR
 
 *Illustrative design lineage, with two forks originating from revision R2. Revision identifiers are illustrative, not a prescribed numbering convention.*
 
-The existing Release 1 logical data model accommodates basic forking through the predecessor relationship between Design Revisions. This capability should be preserved during the logical architecture review. Forking does not in itself require branch merging, formal alternative selection, or Git-like version control for CAD model files. Whether a derivative design remains within the same project or establishes a new project is an open design question.
+The existing Release 1 logical data model accommodates basic forking through the predecessor relationship between Design Revisions. This capability should be preserved during the logical architecture review. Release 1 shall support forking, but shall not require or implement branch merging, formal alternative selection, or Git-like version control for CAD model files. Whether a derivative design remains within the same project or establishes a new project is an open design question.
+
+## Documentation convention — Mermaid
+
+All diagrams in the toolkit's project documentation shall be authored in Mermaid so that humans and AI agents can readily interpret and edit the underlying text. Keep Mermaid source with the documentation, using fenced Mermaid blocks in Markdown or source-controlled `.mmd` files as appropriate.
 
 ## Application to Release 1
 
