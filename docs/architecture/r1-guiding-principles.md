@@ -59,17 +59,22 @@ All diagrams in the toolkit's project documentation shall be authored in Mermaid
 - **Single active AI agent:** The toolkit shall assume one active AI agent at a time for a design project. Release 1 does not require coordination, orchestration or simultaneous operation across multiple agents or providers.
 - **Initial agent platform:** Claude Code is the reference agent platform for Release 1. Support for Codex or other agents may be considered in later releases; agent-agnostic operation and cross-provider interoperability are not Release 1 requirements.
 
-The exact mechanisms by which Claude Code accesses FreeCAD and persistent project information shall be determined from the use cases. No particular integration protocol, implementation language or separate service is mandated by these decisions.
+- **Agent-independent project data:** Persistent project information shall be stored independently of any particular AI agent, provider, or agent session. The schema and project records shall not depend on Claude Code's proprietary conversation history or internal state. This requirement does not imply multi-agent coordination or support for multiple agent interfaces in Release 1.
+- **Existing FreeCAD integration:** Use the existing FreeCAD MCP integration as the starting point for Claude Code's CAD operations. The human designer reports successful use of Claude Code through FreeCAD MCP to create the Radiator Fin model. This is a demonstrated model-creation capability, not evidence that every proposed CAD operation is already supported.
+
+The use cases shall determine which additional FreeCAD MCP operations, agent instructions, skills, utilities and project-data access mechanisms are necessary. The implementation details of persistent project-data access remain open.
 
 ```mermaid
 flowchart TD
     H["Human designer"] --> V["VS Code + Claude Code"]
-    V --> T["FreeCAD Engineering Toolkit"]
-    T --> F["FreeCAD"]
-    T --> P["Project JSON file and reference artifacts"]
+    V --> M["Existing FreeCAD MCP"]
+    M --> F["FreeCAD"]
+    V --> T["FreeCAD Engineering Toolkit capabilities"]
+    T --> P["Agent-independent project JSON and reference artifacts"]
+    T -.-> M
 ```
 
-*Conceptual Release 1 interaction model. Toolkit component boundaries and integration mechanisms remain to be designed.*
+*Conceptual Release 1 interaction model. Claude Code–FreeCAD MCP model creation has been demonstrated in the Radiator Fin project; toolkit component boundaries and project-data interfaces remain to be designed. The dotted line indicates potential toolkit use of the existing MCP integration.*
 
 ## Application to Release 1
 
