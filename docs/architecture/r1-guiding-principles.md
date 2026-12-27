@@ -50,8 +50,29 @@ The existing Release 1 logical data model accommodates basic forking through the
 
 All diagrams in the toolkit's project documentation shall be authored in Mermaid so that humans and AI agents can readily interpret and edit the underlying text. Keep Mermaid source with the documentation, using fenced Mermaid blocks in Markdown or source-controlled `.mmd` files as appropriate.
 
+## Release 1 — User interface and agent architecture
+
+**Agreed decisions**
+
+- **Primary user interface:** VS Code with the Claude Code extension shall be the initial user interface for AI-assisted CAD development. FreeCAD remains the CAD application.
+- **No standalone toolkit application:** Release 1 shall not require a separate application running beside FreeCAD or a dedicated browser-based data-entry interface. This supersedes the earlier proposal for a standalone Node.js application with web forms. Toolkit scripts, skills and other supporting components may be implemented as needed to support the use cases.
+- **Single active AI agent:** The toolkit shall assume one active AI agent at a time for a design project. Release 1 does not require coordination, orchestration or simultaneous operation across multiple agents or providers.
+- **Initial agent platform:** Claude Code is the reference agent platform for Release 1. Support for Codex or other agents may be considered in later releases; agent-agnostic operation and cross-provider interoperability are not Release 1 requirements.
+
+The exact mechanisms by which Claude Code accesses FreeCAD and persistent project information shall be determined from the use cases. No particular integration protocol, implementation language or separate service is mandated by these decisions.
+
+```mermaid
+flowchart TD
+    H["Human designer"] --> V["VS Code + Claude Code"]
+    V --> T["FreeCAD Engineering Toolkit"]
+    T --> F["FreeCAD"]
+    T --> P["Project JSON file and reference artifacts"]
+```
+
+*Conceptual Release 1 interaction model. Toolkit component boundaries and integration mechanisms remain to be designed.*
+
 ## Application to Release 1
 
-These principles are the baseline for reassessing Release 1 functional scope and logical architecture. Evaluate proposed capabilities against their contribution to AI-assisted FreeCAD model development; simplify entities, relationships and rules where appropriate. The existing [design-led engineering architecture](design-led-engineering.md) and Release 1 logical data model remain subject to this review.
+These principles and architectural decisions are the baseline for defining Release 1 use cases and deriving functional and information requirements. Evaluate proposed capabilities against their contribution to AI-assisted FreeCAD model development; revise the logical data model and functional architecture based on that use-case analysis, simplifying entities, relationships and rules where appropriate. The existing [design-led engineering architecture](design-led-engineering.md) and Release 1 logical data model remain subject to this review.
 
 Previously agreed physical architecture decisions remain valid: one JSON file per project, including the journal, with the schema version embedded in the file. No change to the logical model or implementation is implied by adopting these principles alone.
